@@ -224,3 +224,30 @@ The doorway shows the plain outside, while the window shows a different place en
 - `TL_Rise` (3 s) moves the chair up from its stored start location.
 - When the timeline finishes, `bFloating` is set and `Tick` takes over. The height is `FloatHeight + sin(FloatTime × 1.5) × BobHeight` (72 to 88 cm by default), and the chair rotates by `SpinSpeed × DeltaSeconds` around the vertical axis.
 - `FloatTime` starts at zero at the top of the rise, so the switch to bobbing is smooth.
+
+## Milestone 5 (01.12)
+
+**Goal:** Make the room feel finished and alive.
+
+- Fill the open ceiling with hanging vines or plants, so the room no longer looks unfinished from above ~ 2.5h
+- Add more objects to the room, each with its own transformation (for example, a wall clock or a gramophone that starts playing music) ~ 3.5h
+
+**Bonus Tasks:**
+
+- Make the vines or plants on the ceiling bloom as more objects transform
+- Give some of the objects a transformation that changes their shape, not just their colour or movement
+
+### Development Notes
+
+#### Vine Canopy
+
+- *Broom Creeper* vines from Quixel Megascans (via Fab), laid flat across the top of the room like a grape arbour.
+- Gaps are left open so the sky and sunlight still come through.
+- All vines use *NoCollision*, so they don't block the gaze trace.
+
+#### New Objects
+
+- **Teapot** (`BP_Interactable_Teapot`): grows, then keeps spinning and flipping in the air.
+- **Hourglass** (`BP_Interactable_Hourglass`): grows, then keeps turning upside down.
+- Both are children of `BP_Interactable_Base` and use a `Rotating Movement` component that is activated on `Interact`.
+- Small objects need some distance from other interactables. Otherwise the 40 cm gaze sphere hits the larger object first.
