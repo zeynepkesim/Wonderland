@@ -251,3 +251,40 @@ The doorway shows the plain outside, while the window shows a different place en
 - **Hourglass** (`BP_Interactable_Hourglass`): grows, then keeps turning upside down.
 - Both are children of `BP_Interactable_Base` and use a `Rotating Movement` component that is activated on `Interact`.
 - Small objects need some distance from other interactables. Otherwise the 40 cm gaze sphere hits the larger object first.
+
+## Milestone 6 (15.12)
+
+**Goal:** Polish the dream and get it ready for the expo.
+
+- Restart the dream automatically when it ends or when nobody plays for a while, so the next visitor can start fresh ~ 1.5h
+- Show a title at the start, a short line at the end, and simple hints on screen, so visitors know they can change things by looking at them ~ 1.5h
+- Polish the scene and make sure it runs smoothly for a whole expo session ~ 2h
+- Record a final video and update the documentation ~ 1.5h
+
+**Bonus Tasks:**
+
+- End the dream with a short cinematic camera shot
+- Add more objects to the room, each with its own transformation
+- Package a standalone build that runs without the Unreal editor
+- Try running the dream in VR and see if it works for the expo
+
+### Development Notes
+
+#### Restart
+
+- `BP_DreamDirector` restarts the dream by reloading the level with `Open Level`, so every visitor gets a fresh room.
+- After the ending, the level reloads a few seconds after the screen has turned white.
+- If something has changed and the camera then doesn't move for 60 seconds, the screen fades to white and the dream restarts.
+- Idle time is measured by comparing the camera's location and rotation with the previous frame.
+
+#### On-screen Text
+
+- `WBP_DreamText` holds the title, the hint, and the closing line, all set in *Dancing Script* (Google Fonts).
+- The title shows for five seconds, then the hint appears. The hint disappears after the first transformation.
+- The closing line appears on the white screen at the end, just before the restart.
+
+#### Performance
+
+- The scene ran at about 27 FPS on a MacBook, mostly because of the dense foliage and Lumen.
+- The Level Blueprint now applies `scalability 2`, `r.ScreenPercentage 75`, and turns off volumetric clouds and virtual shadow maps on `BeginPlay`. Some overlapping vines were also removed.
+- It now runs at around 32-37 FPS on the same machine.
